@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Modern Login</title>
+
+<style>
+
+/* Background */
+body {
+    margin: 0;
+    font-family: Arial;
+    height: 100vh;
+
+    /* Local background image */
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Box */
+.container {
+    background: rgba(255,255,255,0.95);
+    width: 360px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px black;
+    text-align: center;
+}
+
+/* Heading */
+h2 {
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+input {
+    width: 95%;
+    padding: 9px;
+    margin: 7px 0;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+
+/* Login Button */
+button {
+    width: 100%;
+    padding: 10px;
+    background: #0072ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #004ec4;
+}
+
+/* Social Area */
+.social {
+    margin-top: 15px;
+}
+
+.social-btn {
+    width: 100%;
+    margin: 6px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.social-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Links */
+.link {
+    margin-top: 10px;
+}
+
+.link a {
+    color: blue;
+    cursor: pointer;
+}
+
+/* Message */
+.msg {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login">
+
+<h2>Login</h2>
+
+<input type="text" id="loginUser" placeholder="Username">
+
+<input type="password" id="loginPass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p class="msg" id="loginMsg"></p>
+
+<div class="social">
+
+<p>Or continue with</p>
+
+<!-- Google -->
+<div class="social-btn" onclick="social('Google')">
+<img src="google.png">
+Continue with Google
+</div>
+
+<!-- Apple -->
+<div class="social-btn" onclick="social('Apple')">
+<img src="apple.png">
+Continue with Apple
+</div>
+
+<!-- Microsoft -->
+<div class="social-btn" onclick="social('Microsoft')">
+<img src="microsoft.png">
+Continue with Microsoft
+</div>
+
+</div>
+
+<div class="link">
+New user? <a onclick="showRegister()">Register</a>
+</div>
+
+</div>
+
+
+<!-- REGISTER -->
+<div id="register" style="display:none;">
+
+<h2>Register</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="text" id="regUser" placeholder="Username">
+
+<input type="password" id="regPass" placeholder="Create Password">
+
+<input type="password" id="regConfirm" placeholder="Confirm Password">
+
+<button onclick="register()">Register</button>
+
+<p class="msg" id="regMsg"></p>
+
+<div class="link">
+Already have account? <a onclick="showLogin()">Login</a>
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* Storage */
+let savedName = "";
+let savedUser = "";
+let savedPass = "";
+
+
+/* Switch */
+function showRegister() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("register").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("register").style.display = "none";
+    document.getElementById("login").style.display = "block";
+}
+
+
+/* Register */
+function register() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let user = document.getElementById("regUser").value;
+    let pass = document.getElementById("regPass").value;
+    let confirm = document.getElementById("regConfirm").value;
+
+    let msg = document.getElementById("regMsg");
+
+    if(name=="" || email=="" || user=="" || pass=="" || confirm=="") {
+        msg.style.color="red";
+        msg.innerHTML="All fields required ❌";
+    }
+    else if(pass !== confirm) {
+        msg.style.color="red";
+        msg.innerHTML="Passwords not match ❌";
+    }
+    else {
+        savedName = name;
+        savedUser = user;
+        savedPass = pass;
+
+        msg.style.color="green";
+        msg.innerHTML="Registered Successfully ✅";
+
+        setTimeout(showLogin,1200);
+    }
+}
+
+
+/* Login */
+function login() {
+
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+
+    let msg = document.getElementById("loginMsg");
+
+    if(user=="" || pass=="") {
+        msg.style.color="red";
+        msg.innerHTML="Fill all fields ❌";
+    }
+    else if(user===savedUser && pass===savedPass) {
+        msg.style.color="green";
+        msg.innerHTML="Welcome, " + savedName + " 👋";
+    }
+    else {
+        msg.style.color="red";
+        msg.innerHTML="Wrong Login ❌";
+    }
+}
+
+
+/* Demo Social */
+function social(name) {
+    alert(name + " Login (Demo Only)");
+}
+
+</script>
+
+</body>
+</html>
